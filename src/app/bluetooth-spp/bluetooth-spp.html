@@ -1,0 +1,37 @@
+<div class="bluetooth-container">
+  <h2>Bluetooth SPP Communication</h2>
+
+  <div *ngIf="!port">
+    <div class="input-group">
+      <label for="baudRate">Baud Rate:</label>
+      <input type="number" id="baudRate" [(ngModel)]="baudRate" placeholder="e.g., 9600, 115200">
+    </div>
+    <button (click)="requestPort()">Scan/Select Devices</button>
+  </div>
+
+  <div *ngIf="port">
+    <h3>Connected Device:</h3>
+    <p><strong>Port Info:</strong> {{ portInfo }}</p>
+    <p><strong>Baud Rate:</strong> {{ baudRate }}</p>
+
+
+    <button (click)="disconnect()">Disconnect</button>
+
+    <div class="data-section">
+      <h4>Send Data:</h4>
+      <input type="text" [(ngModel)]="dataToSend" placeholder="Enter data to send">
+      <button (click)="sendData()">Send</button>
+    </div>
+
+    <div class="data-section">
+      <h4>Received Data:</h4>
+      <div class="received-data-box">
+        <p *ngFor="let data of receivedData">{{ data }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>
